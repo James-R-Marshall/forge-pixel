@@ -1,0 +1,97 @@
+/* The page round the old Pixel Art studio: its canvas on the left, its controls on the right, under Forge's bar.
+   The studio coloured itself from the old app's --cf-* colours; here those are the colours of the look Forge is
+   wearing, so both looks follow with nothing rewritten. The few colours it wrote out itself are given below.
+   Nothing that is drawn is recoloured: a swatch, a pixel and the canvas show exactly the colours of the drawing.
+   (--cf-well and --cf-line-strong are read by the canvas for its backdrop and frame, so they are plain colours.) */
+:root {
+  --cf-bg: var(--desk);
+  --cf-surface: var(--paper);
+  --cf-panel: var(--field);
+  --cf-raised: var(--card);
+  --cf-line: color-mix(in srgb, var(--rule) 55%, var(--card));
+  --cf-line-strong: var(--rule);
+  --cf-text: var(--ink);
+  --cf-muted: var(--soft);
+  --cf-faint: var(--faint);
+  --cf-accent: var(--hot);
+  --cf-accent-hi: var(--hot);
+  --cf-accent-ink: var(--on-hot);
+  --cf-accent-line: color-mix(in srgb, var(--hot) 55%, var(--rule));
+}
+/* (the canvas reads --cf-well as a plain colour: the desk of each look, written out) */
+:root { --cf-well: #d9d2c4; }
+:root[data-theme='orbit'] { --cf-well: #030405; }
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; margin: 0; overflow: hidden; }
+.bar { flex-shrink: 0; }
+#extra { display: flex; gap: 8px; margin: 0; }
+.field { border: 1px solid var(--rule); background: var(--field); color: var(--ink); border-radius: 7px; padding: 6px 10px; min-width: 0; }
+
+.pixel-room { flex: 1 1 0; min-height: 0; width: 100%; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 370px; }
+.pixel-room[hidden] { display: none; }
+.pixel-view { min-width: 0; min-height: 0; height: 100%; position: relative; }
+.pixel-controls { height: 100%; min-height: 0; min-width: 0; overflow: auto; border-left: 1px solid var(--rule); background: var(--card); }
+@media (max-width: 760px) {
+  .pixel-room { display: block; overflow: auto; }
+  .pixel-view { height: 760px; }
+  .pixel-controls { height: auto; min-height: 480px; border-left: 0; }
+}
+
+/* The studio in Forge's look. Its own heading goes: Forge's bar says what this is. Its file buttons stay. */
+.cf-pixel, .cf-pixel-controls { font-family: var(--sans); }
+:root:not([data-theme='orbit']) :is(.cf-pixel, .cf-pixel-controls) { color-scheme: light; }
+.cf-pixel .px-heading { padding: 10px 22px 8px; }
+.cf-pixel .px-heading > div:first-child { display: none; }
+.cf-pixel .px-file-actions { justify-content: flex-start; }
+.cf-pixel .px-dialog h2 { font-family: var(--serif); }
+.cf-pixel .px-dialog::backdrop { background: rgb(0 0 0 / 0.35); }
+.cf-pixel .px-dialog { box-shadow: 0 18px 48px rgb(0 0 0 / 0.28); }
+/* what is chosen: the look's own accent where the studio wrote its green */
+.cf-pixel [aria-pressed='true']:not(.px-slot):not(.px-swatch),
+.cf-pixel-controls [aria-pressed='true']:not(.px-slot):not(.px-swatch):not(.px-eye),
+.cf-pixel .px-frame[aria-selected='true'],
+.cf-pixel-controls .px-layer[aria-selected='true'],
+.cf-pixel .px-options label:has(input:checked),
+.cf-pixel-controls .px-effect-list button[aria-pressed='true'] { border-color: var(--hot); }
+/* what went wrong, and what to mind */
+.cf-pixel .px-danger { background: var(--danger); border-color: var(--danger); color: var(--on-hot); }
+.cf-pixel .px-danger:hover { background: var(--danger-ink); }
+.cf-pixel .px-chip[data-state='error'] { border-color: var(--danger); color: var(--danger-ink); background: color-mix(in srgb, var(--danger) 10%, var(--card)); }
+.cf-pixel .px-dialog-actions span { color: var(--soft); }
+.cf-pixel .px-dialog-actions span[data-state='error'],
+.cf-pixel-controls .px-hint[data-state='error'],
+.cf-pixel .px-problems[data-state='error'] { color: var(--danger-ink); }
+.cf-pixel-controls .px-hint[data-state='warn'],
+.cf-pixel .px-problems[data-state='warn'],
+.cf-pixel-controls .px-problems[data-state='warn'],
+.cf-pixel .px-problems li[data-kind='warn'] { color: var(--gold); }
+
+/* No drawing asked for: every project's pixel art, and a new drawing. */
+#start { flex: 1; overflow: auto; padding: 28px clamp(18px, 5vw, 60px); }
+#start[hidden] { display: none; }
+#start h2 { margin: 0 0 6px; font: 600 26px var(--serif); }
+#start h3 { margin: 0 0 8px; font: 600 18px var(--serif); }
+#start section { margin: 26px 0; }
+#start .lede { color: var(--soft); max-width: 70ch; margin: 0; }
+.soft { color: var(--soft); }
+.px-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 10px 0 12px; }
+.px-card { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); color: var(--ink); text-decoration: none; text-align: left; font: inherit; cursor: pointer; }
+.px-card:hover { border-color: var(--hot); }
+.px-card img, .px-card canvas { width: 100%; aspect-ratio: 8 / 5; object-fit: contain; image-rendering: pixelated; border-radius: 5px; background: var(--desk); }
+.px-card b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.px-card small { color: var(--soft); }
+.px-new { display: flex; gap: 8px; max-width: 620px; flex-wrap: wrap; }
+.px-new .field { flex: 1 1 180px; }
+
+/* Choosing what a new drawing starts as. */
+dialog.px-begin { width: min(760px, 94vw); max-height: 86vh; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); color: var(--ink); padding: 20px 22px; }
+dialog.px-begin::backdrop { background: rgb(0 0 0 / 0.35); }
+dialog.px-begin h2 { margin: 0 0 4px; font: 600 22px var(--serif); }
+dialog.px-begin h3 { margin: 16px 0 6px; font: 600 12px var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
+dialog.px-begin p { margin: 0 0 6px; color: var(--soft); }
+dialog.px-begin .px-shelf { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); margin: 0; }
+dialog.px-begin .px-card canvas { aspect-ratio: 1; }
+dialog.px-begin .px-plain { display: flex; flex-wrap: wrap; gap: 6px; }
+dialog.px-begin .px-plain button { text-align: left; display: grid; }
+dialog.px-begin .px-foot { display: flex; gap: 8px; align-items: center; margin-top: 16px; }
+dialog.px-begin .px-foot .field { flex: 1; }

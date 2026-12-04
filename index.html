@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel · Forge</title>
+<link rel="stylesheet" href="/shared/room.css">
+<link rel="stylesheet" href="/shared/themes.css">
+<link data-cf-pixel rel="stylesheet" href="/apps/pixel/engine/app/pixel-studio/style.css">
+<link rel="stylesheet" href="/apps/pixel/pixel.css">
+<script src="/shared/theme.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a id="back" class="back" href="/">&larr; Project</a>
+  <h1 id="name">Pixel</h1>
+  <span class="grow"></span>
+  <span id="state" class="state" role="status" aria-live="polite"></span>
+  <span id="extra" class="row"></span>
+</header>
+<!-- The old app's Pixel Art studio, as it was (/apps/pixel/engine): the canvas on the left, its controls on the right. -->
+<main id="room" class="pixel-room" aria-label="Pixel art" hidden>
+  <section id="studioView" class="pixel-view" aria-label="The drawing"></section>
+  <aside id="studioControls" class="pixel-controls" aria-label="Colours, layers, tiles and sets"></aside>
+</main>
+<div id="start" hidden></div>
+<script type="module" src="/apps/pixel/pixel.js"></script>
+</body>
+</html>

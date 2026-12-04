@@ -1,0 +1,7 @@
+{
+ "id": "pixel",
+ "name": "Pixel",
+ "version": "0.1.0",
+ "about": "Pixel art for Forge: sprites, animations, tiles and interface pieces drawn pixel by pixel, with tilesets and sets, exported for a game engine.",
+ "forge": ">=0.1.0"
+}
